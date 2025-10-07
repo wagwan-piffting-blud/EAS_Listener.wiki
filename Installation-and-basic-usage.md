@@ -1,0 +1,110 @@
+# Installation of ASMARA_Rust
+
+The official installation method is via Docker Compose, or via normal Docker if you would rather not use Compose for whatever reason. NOTE: Previous versions did _unofficially_ support running as a native app, this is no longer the case for the most recent versions. Attempting to run ASMARA_Rust as a native Rust app on whatever platform you normally use is not going to work well, to the point that I _will not_ help you set it up this way under any circumstances. Find a way to install Docker, or you're, sadly, out of luck.
+
+## Docker Compose
+
+A sample Compose file is already included in the repo, but you may need to change some portions to best serve your needs.
+
+```yaml
+services:
+    asmara_rust:
+        build: .
+        container_name: asmara_rust
+        restart: unless-stopped
+        volumes:
+            - ./data:/data
+            - ./apprise.yml:/app/apprise.yml
+            - ./web_server:/var/www/html
+            - ./config.json:/app/config.json
+        env_file:
+            - .env
+        ports:
+            - "${WEB_SERVER_PORT}:80"
+            - "${MONITORING_BIND_PORT}:${MONITORING_BIND_PORT}"
+```
+
+The above Compose file should work with 99% of installations. Everything is relative to wherever you have copied the repo files to.
+
+## config.json
+
+The config.json is the main and proper way to configure ASMARA_Rust. The config.json looks like this:
+
+```json
+{
+    "ICECAST_STREAM_URL_ARRAY": [
+        "http://icecast.your-stream.com:8000/stream1.mp3",
+        "http://icecast.your-stream.com:8000/stream2.ogg"
+    ],
+    "SHARED_STATE_DIR": "/data",
+    "ALERT_LOG_FILE": "eas_alerts.log",
+    "DEDICATED_ALERT_LOG_FILE": "EAS2Text.log",
+    "TZ": "America/Chicago",
+    "WATCHED_FIPS": "031055,031153",
+    "RECORDING_DIR": "/data/recordings",
+    "RUST_LOG": "INFO",
+    "APPRISE_CONFIG_PATH": "/app/apprise.yml",
+    "EAS_RELAY_NAME": "ASMARA-EAS",
+    "WEB_SERVER_PORT": "3010",
+    "MONITORING_BIND_PORT": "8080",
+    "MONITORING_BIND_ADDR": "0.0.0.0:8080",
+    "MONITORING_BIND_HOST": "192.168.1.100",
+    "MONITORING_MAX_LOGS": "500",
+    "MONITORING_ACTIVITY_WINDOW_SECS": "45",
+    "USE_REVERSE_PROXY": false,
+    "WS_REVERSE_PROXY_URL": "eas-ws.example.com",
+    "REVERSE_PROXY_URL": "eas.example.com",
+    "DASHBOARD_USERNAME": "your_username_here",
+    "DASHBOARD_PASSWORD": "your_password_here",
+    "SHOULD_RELAY": false,
+    "ICECAST_RELAY": "icecast://source:your_password_here@192.168.1.100:8000/live",
+    "ICECAST_INTRO": "/app/leadin.mp3",
+    "ICECAST_OUTRO": "/app/leadout.mp3",
+    "SHOULD_RELAY_DASDEC": false,
+    "DASDEC_URL": "http://192.168.1.100:5000/send",
+    "ENABLE_FILTERS": false,
+    "FILTERS": [
+        {
+            "name": "RWT Filter",
+            "event_codes": ["RWT"],
+            "action": "ignore"
+        },
+        {
+            "name": "Default Filter",
+            "event_codes": ["*"],
+            "action": "relay"
+        }
+    ]
+}
+```
+
+If this looks like a lot, well, it kind of is. But I wanted this project to be highly customizable and so, there are a ton of variables and knobs you can tweak. If you want a full breakdown of how to configure your instance, [see the dedicated "Configuring" page on this wiki](https://github.com/wagwan-piffting-blud/ASMARA_Rust/wiki/Configuration).
+
+## .env file
+
+The .env file is extremely simplified from earlier versions. This is because most of the configuration is now done by the above config.json file instead. The .env file is only three lines, officially:
+
+```env
+# Web server: bind port for API.
+MONITORING_BIND_PORT=8080
+
+# Web server: bind port for dashboard.
+WEB_SERVER_PORT=3010
+
+# Web server: bind address (usually should not be modified).
+MONITORING_BIND_ADDR=0.0.0.0:${MONITORING_BIND_PORT}
+```
+
+When referring to the "API", this refers to the Rust backend that Axum spawns and uses WebSockets to send data to the "dashboard", which is run via NGINX. Speaking of which...
+
+---
+
+## The Dashboard
+
+The dashboard looks like this on a normal installation (sensitive information has been redacted):
+
+<a href="https://github.com/user-attachments/assets/2494a45d-af9a-4904-bf6b-d3962a5ab716"><img alt="ASMARA_Rust Dashboard" src="https://github.com/user-attachments/assets/2494a45d-af9a-4904-bf6b-d3962a5ab716" /></a>
+
+> By the way, you can click on any image in this wiki to enlarge it.
+
+This dashboard is meant to be light and easy to use. When an alert is received, it will pop up in real time and show alert details like the originator, locations affected, etc. Alerts are also color-coded by severity. Archived alerts can be accessed by clicking the small link below the "Active alerts" header. Archived alerts will also present the recording of the alert, if available. All logging is done in real time as well. If you're curious about "is this secure?", yes. So long as you have chosen a sufficiently strong username and password and keep it to yourself, the dashboard, API, and everything else related to it is all secured via your credentials. The WebSockets connection even uses a Bearer token, which is just `<?php base64_encode($user . ":" . $pass) ?>`. Therefore, nobody can access your instance unless you a. expose it and b. expose it with purposefully weak credentials/tell people your credentials. If you're extra paranoid, you can configure something like [NGINX Proxy Manager](https://nginxproxymanager.com/) and put extra security in front of your instance, something like [Authentik](https://goauthentik.io/) works well for this. This lets you have Single Sign-On in front of your instance, preventing any unauthorized access by default on top of the built-in authorization this project has.
