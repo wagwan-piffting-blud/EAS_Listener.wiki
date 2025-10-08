@@ -1,6 +1,6 @@
 # Installation of ASMARA_Rust
 
-The official installation method is via Docker Compose, or via normal Docker if you would rather not use Compose for whatever reason. NOTE: Previous versions did _unofficially_ support running as a native app, this is no longer the case for the most recent versions. Attempting to run ASMARA_Rust as a native Rust app on whatever platform you normally use is not going to work well, to the point that I _will not_ help you set it up this way under any circumstances. Find a way to install Docker, or you're, sadly, out of luck.
+The official installation method is via [Docker Compose](https://docs.docker.com/compose/), or via normal [Docker](https://docker.com/) if you would rather not use Compose for whatever reason. NOTE: Previous versions did _unofficially_ support running as a native app, this is no longer the case for the most recent versions. Attempting to run ASMARA_Rust as a native Rust app on whatever platform you normally use is not going to work well, to the point that I _will not_ help you set it up this way under any circumstances. Find a way to install Docker, or you're, sadly, out of luck.
 
 ## Docker Compose
 
@@ -24,7 +24,7 @@ services:
             - "${MONITORING_BIND_PORT}:${MONITORING_BIND_PORT}"
 ```
 
-The above Compose file should work with 99% of installations. Everything is relative to wherever you have copied the repo files to.
+The above Compose file should work with 99% of installations. Everything is relative to wherever you have copied the repo files to. Once you have config.json and your Compose file good to go, just run `docker compose up -d --build`, wait for the builder to complete, and then it should automatically start running from there.
 
 ## config.json
 
