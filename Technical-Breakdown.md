@@ -246,7 +246,7 @@ Primary file: **`config.json`** (mounted at `/app/config.json` inside the contai
 ## Build & Run (Container)
 
 * `Dockerfile`
-  **Stage 1**: builds `asmara_rust` in a slim Rust image.
+  **Stage 1**: builds `EAS_Listener` in a slim Rust image.
   **Stage 2**: runtime with `ffmpeg`, `nginx`, `php-fpm`, copies the binary and web assets, sets healthcheck to `/api/health`.
 
 * `docker-compose.yml`
