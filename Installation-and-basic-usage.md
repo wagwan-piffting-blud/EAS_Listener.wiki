@@ -15,7 +15,6 @@ services:
         volumes:
             - ./data:/data
             - ./apprise.yml:/app/apprise.yml
-            - ./web_server:/var/www/html
             - ./config.json:/app/config.json
         env_file:
             - .env
