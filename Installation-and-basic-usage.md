@@ -1,6 +1,6 @@
-# Installation of ASMARA_Rust
+# Installation of EAS_Listener
 
-The official installation method is via [Docker Compose](https://docs.docker.com/compose/), or via normal [Docker](https://docker.com/) if you would rather not use Compose for whatever reason. NOTE: Previous versions did _unofficially_ support running as a native app, this is no longer the case for the most recent versions. Attempting to run ASMARA_Rust as a native Rust app on whatever platform you normally use is not going to work well, to the point that I _will not_ help you set it up this way under any circumstances. Find a way to install Docker, or you're, sadly, out of luck.
+The official installation method is via [Docker Compose](https://docs.docker.com/compose/), or via normal [Docker](https://docker.com/) if you would rather not use Compose for whatever reason. NOTE: Previous versions did _unofficially_ support running as a native app, this is no longer the case for the most recent versions. Attempting to run EAS_Listener as a native Rust app on whatever platform you normally use is not going to work well, to the point that I _will not_ help you set it up this way under any circumstances. Find a way to install Docker, or you're, sadly, out of luck.
 
 ## Docker Compose
 
@@ -8,9 +8,9 @@ A sample Compose file is already included in the repo, but you may need to chang
 
 ```yaml
 services:
-    asmara_rust:
-        build: .
-        container_name: asmara_rust
+    eas_listener:
+        image: ghcr.io/wagwan-piffting-blud/eas-listener:latest
+        container_name: eas_listener
         restart: unless-stopped
         volumes:
             - ./data:/data
@@ -28,7 +28,7 @@ The above Compose file should work with 99% of installations. Everything is rela
 
 ## config.json
 
-The config.json is the main and proper way to configure ASMARA_Rust. The config.json looks like this:
+The config.json is the main and proper way to configure EAS_Listener. The config.json looks like this:
 
 ```json
 {
@@ -78,7 +78,7 @@ The config.json is the main and proper way to configure ASMARA_Rust. The config.
 }
 ```
 
-If this looks like a lot, well, it kind of is. But I wanted this project to be highly customizable and so, there are a ton of variables and knobs you can tweak. If you want a full breakdown of how to configure your instance, [see the dedicated "Configuring" page on this wiki](https://github.com/wagwan-piffting-blud/ASMARA_Rust/wiki/Configuration).
+If this looks like a lot, well, it kind of is. But I wanted this project to be highly customizable and so, there are a ton of variables and knobs you can tweak. If you want a full breakdown of how to configure your instance, [see the dedicated "Configuring" page on this wiki](https://github.com/wagwan-piffting-blud/EAS_Listener/wiki/Configuration).
 
 ## .env file
 
@@ -103,7 +103,7 @@ When referring to the "API", this refers to the Rust backend that Axum spawns an
 
 The dashboard looks like this on a normal installation (sensitive information has been redacted):
 
-<a href="https://github.com/user-attachments/assets/2494a45d-af9a-4904-bf6b-d3962a5ab716"><img alt="ASMARA_Rust Dashboard" src="https://github.com/user-attachments/assets/2494a45d-af9a-4904-bf6b-d3962a5ab716" /></a>
+<a href="https://github.com/user-attachments/assets/2494a45d-af9a-4904-bf6b-d3962a5ab716"><img alt="EAS_Listener Dashboard" src="https://github.com/user-attachments/assets/2494a45d-af9a-4904-bf6b-d3962a5ab716" /></a>
 
 > By the way, you can click on any image in this wiki to enlarge it.
 
