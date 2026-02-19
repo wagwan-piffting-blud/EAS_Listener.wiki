@@ -16,7 +16,7 @@ Wondering how to configure your instance? Well, let me help out by telling you w
     "RECORDING_DIR": "/data/recordings",
     "RUST_LOG": "INFO",
     "APPRISE_CONFIG_PATH": "/app/apprise.yml",
-    "EAS_RELAY_NAME": "ASMARA-EAS",
+    "EAS_RELAY_NAME": "EAS-LISTENER",
     "WEB_SERVER_PORT": "3010",
     "MONITORING_BIND_PORT": "8080",
     "MONITORING_BIND_ADDR": "0.0.0.0:8080",
@@ -114,7 +114,7 @@ Wondering how to configure your instance? Well, let me help out by telling you w
   - Set these to something secure! NOTE: PHP _may_ encounter an issue with certain characters, like the percent sign `%` if you use them in your password. Please try to avoid at the very least that character, most others are fair game.
 
 - `SHOULD_RELAY`
-  - Whether to take the audio of the alert and play it out to another Icecast destination (true/false). This is useful if you have a home radio station and want to truly "ARA" your ASMARA (ASMARA stands for "Automated System for Monitoring _And Relaying Alerts_).
+  - Whether to take the audio of the alert and play it out to another Icecast destination (true/false). This is especially useful if you have an at-home radio station.
 
 - `ICECAST_RELAY`
   - This uses ffmpeg on the backend, but this is where the alert audio will go to if you set `SHOULD_RELAY` to `true`. Make sure you have an input harbor or something similar ([Liquidsoap](https://www.liquidsoap.info/) can help a lot with this process).
@@ -129,9 +129,9 @@ Wondering how to configure your instance? Well, let me help out by telling you w
   - Where your DASDEC is located in your network, if you have it set up.
 
 - `ENABLE_FILTERS`
-  - `true/false`, if you want to filter alerts by event code and tell ASMARA_Rust what to do with certain alerts.
+  - `true/false`, if you want to filter alerts by event code and tell EAS_Listener what to do with certain alerts.
 
 - `FILTERS`
-  - You can see the example above, but basically, `name` is the name of the filter that will appear in messages sent by ASMARA_Rust, `event_codes` is a list of SAME event codes (full list [here](https://en.wikipedia.org/wiki/Specific_Area_Message_Encoding#Event_codes), and `action` is one of `ignore` (will just drop the alert like nothing ever came in), `log` (will log the alert but NOT relay it to Icecast/MYOD), or `relay`, where everything is performed.
+  - You can see the example above, but basically, `name` is the name of the filter that will appear in messages sent by EAS_Listener, `event_codes` is a list of SAME event codes (full list [here](https://en.wikipedia.org/wiki/Specific_Area_Message_Encoding#Event_codes), and `action` is one of `ignore` (will just drop the alert like nothing ever came in), `log` (will log the alert but NOT relay it to Icecast/MYOD), or `relay`, where everything is performed.
 
 And that's it! Thanks for reading this whole thing if you did, have a cookie: 🍪
