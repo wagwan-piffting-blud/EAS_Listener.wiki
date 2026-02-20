@@ -16,11 +16,10 @@ Wondering how to configure your instance? Well, let me help out by telling you w
     "RECORDING_DIR": "/data/recordings",
     "RUST_LOG": "INFO",
     "APPRISE_CONFIG_PATH": "/app/apprise.yml",
-    "EAS_RELAY_NAME": "EAS-LISTENER",
+    "EAS_RELAY_NAME": "ASMARA-EAS",
     "WEB_SERVER_PORT": "3010",
     "MONITORING_BIND_PORT": "8080",
     "MONITORING_BIND_ADDR": "0.0.0.0:8080",
-    "MONITORING_BIND_HOST": "192.168.1.100",
     "MONITORING_MAX_LOGS": "500",
     "MONITORING_ACTIVITY_WINDOW_SECS": "45",
     "USE_REVERSE_PROXY": false,
@@ -69,7 +68,7 @@ Wondering how to configure your instance? Well, let me help out by telling you w
   - IANA TZ Database format timezone you're located in. A full list of these is available [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) on Wikipedia.
 
 - `WATCHED_FIPS`
-  - Should be a comma-separated list of FIPS codes. `000000` (All of United States) is included by default, so no need to include it yourself in the config file. If you want to find your local FIPS code, you can use [this tool published on my website](https://wagspuzzle.space/tools/fips/).
+  - Should be a comma-separated list of FIPS codes. `000000` (All of United States) is included by default, so no need to include it yourself in the config file. If you want to find your local FIPS code, you can use [this tool published on my website](https://wagspuzzle.space/tools/fips/). If you want to filter by ALL FIPS codes, just set this to `"WATCHED_FIPS": "000000"` or a blank string: `"WATCHED_FIPS": ""`.
 
 - `RECORDING_DIR`
   - Where to put the recordings. 99% of the time, it should be somewhere within `SHARED_STATE_DIR`, and should also be accessible by the dashboard so archived alert recordings can be served.
@@ -91,9 +90,6 @@ Wondering how to configure your instance? Well, let me help out by telling you w
 
 - `MONITORING_BIND_ADDR`
   - Should usually be kept as-is (`0.0.0.0` means "listen on all addresses"), but make sure to update the port to match `MONITORING_BIND_PORT` if you update that.
-
-- `MONITORING_BIND_HOST`
-  - This is where your dashboard can be accessed from if `USE_REVERSE_PROXY` is set to `false`. So, if your Docker container is running on a statically configured DHCP host of `192.168.1.27`, you would put that IP here. You should absolutely make sure the host this container runs on has a static IP, otherwise you might lose access to the dashboard unintentionally.
 
 - `MONITORING_MAX_LOGS`
   - Self-explanatory. How many logs will show up in the dashboard before overflowing and truncating to the most recent logs.
