@@ -10,6 +10,10 @@ See [Installation and basic usage](https://github.com/wagwan-piffting-blud/EAS_L
 
 See [Configuration](https://github.com/wagwan-piffting-blud/EAS_Listener/wiki/Configuration).
 
+# Updating
+
+See [Updating](https://github.com/wagwan-piffting-blud/EAS_Listener/wiki/Updating-EAS_Listener).
+
 # Technical Details on how EAS_Listener works
 
 See [Technical Breakdown](https://github.com/wagwan-piffting-blud/EAS_Listener/wiki/Technical-Breakdown).
