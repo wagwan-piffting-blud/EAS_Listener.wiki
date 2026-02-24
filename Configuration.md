@@ -11,6 +11,7 @@ Wondering how to configure your instance? Well, let me help out by telling you w
     "SHARED_STATE_DIR": "/data",
     "ALERT_LOG_FILE": "eas_alerts.log",
     "DEDICATED_ALERT_LOG_FILE": "EAS2Text.log",
+    "SHOULD_LOG_ALL_ALERTS": false,
     "TZ": "America/Chicago",
     "WATCHED_FIPS": "031055,031153",
     "RECORDING_DIR": "/data/recordings",
@@ -63,6 +64,9 @@ Wondering how to configure your instance? Well, let me help out by telling you w
 - `DEDICATED_ALERT_LOG_FILE`
   - This is where ONLY the received alerts are written. This file should be accessible by your dashboard, as without it, the archived alerts portion of the dashboard will fail to work. An example log line from this file is:
   - `ZCZC-WXR-RWT-031025-031021-031155-031153-019155-031177-031055-031131-019085-031053-019129+0100-2782118-KOAX/NWS-: The National Weather Service in Omaha, NE (OAX); has issued a Required Weekly Test for Harrison County, IA; Mills County, IA; Pottawattamie County, IA; Burt County, NE; Cass County, NE; Dodge County, NE; Douglas County, NE; Otoe County, NE; Sarpy County, NE; Saunders County, NE; and Washington County, NE; beginning at 04:18 PM and ending at 05:18 PM. Message from KOAX/NWS. (Received @ 2025-10-05 4:39:32 PM)`
+
+- `SHOULD_LOG_ALL_ALERTS`
+  - Must be either `true` or `false`. Self-explanatory, whether the logger should write ALL alerts to `DEDICATED_ALERT_LOG_FILE` or if it should only write if the FIPS codes you have set (below) match.
 
 - `TZ`
   - IANA TZ Database format timezone you're located in. A full list of these is available [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) on Wikipedia.
