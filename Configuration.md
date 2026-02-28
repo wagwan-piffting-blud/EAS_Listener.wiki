@@ -12,6 +12,8 @@ Wondering how to configure your instance? Well, let me help out by telling you w
     "ALERT_LOG_FILE": "eas_alerts.log",
     "DEDICATED_ALERT_LOG_FILE": "EAS2Text.log",
     "SHOULD_LOG_ALL_ALERTS": false,
+    "ALERT_SOUND_SRC": "iembot.mp3",
+    "ALERT_SOUND_ENABLED": true,
     "TZ": "America/Chicago",
     "WATCHED_FIPS": "031055,031153",
     "RECORDING_DIR": "/data/recordings",
@@ -19,6 +21,7 @@ Wondering how to configure your instance? Well, let me help out by telling you w
     "APPRISE_CONFIG_PATH": "/app/apprise.yml",
     "EAS_RELAY_NAME": "ASMARA-EAS",
     "WEB_SERVER_PORT": "3010",
+    "LOCAL_DEEPLINK_HOST": "auto",
     "MONITORING_BIND_PORT": "8080",
     "MONITORING_BIND_ADDR": "0.0.0.0:8080",
     "MONITORING_MAX_LOGS": "500",
@@ -29,6 +32,7 @@ Wondering how to configure your instance? Well, let me help out by telling you w
     "DASHBOARD_USERNAME": "your_username_here",
     "DASHBOARD_PASSWORD": "your_password_here",
     "SHOULD_RELAY": false,
+    "SHOULD_RELAY_ICECAST": false,
     "ICECAST_RELAY": "icecast://source:your_password_here@192.168.1.100:8000/live",
     "ICECAST_INTRO": "/app/leadin.mp3",
     "ICECAST_OUTRO": "/app/leadout.mp3",
@@ -68,6 +72,12 @@ Wondering how to configure your instance? Well, let me help out by telling you w
 - `SHOULD_LOG_ALL_ALERTS`
   - Must be either `true` or `false`. Self-explanatory, whether the logger should write ALL alerts to `DEDICATED_ALERT_LOG_FILE` or if it should only write if the FIPS codes you have set (below) match.
 
+- `ALERT_SOUND_SRC`
+  - Should be left alone if you don't have/want a custom alert sound for the dashboard. Defaults to the IEMBot ping sound.
+
+- `ALERT_SOUND_ENABLED`
+  - Should the dashboard play the sound on new alerts being received?
+
 - `TZ`
   - IANA TZ Database format timezone you're located in. A full list of these is available [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) on Wikipedia.
 
@@ -88,6 +98,9 @@ Wondering how to configure your instance? Well, let me help out by telling you w
 
 - `WEB_SERVER_PORT`
   - The port the dashboard will listen on. See more below for how this works in context of the dashboard and accessing it.
+
+- `LOCAL_DEEPLINK_HOST`
+  - Should be left alone unless you have a static DHCP IP and want to set it up as such. If you don't know what "a static DHCP IP" is, don't change it.
 
 - `MONITORING_BIND_PORT`
   - The port the Axum backend will listen on.
@@ -114,7 +127,10 @@ Wondering how to configure your instance? Well, let me help out by telling you w
   - Set these to something secure! NOTE: PHP _may_ encounter an issue with certain characters, like the percent sign `%` if you use them in your password. Please try to avoid at the very least that character, most others are fair game.
 
 - `SHOULD_RELAY`
-  - Whether to take the audio of the alert and play it out to another Icecast destination (true/false). This is especially useful if you have an at-home radio station.
+  - Whether to take the audio of the alert and relay it to Icecast OR MYOD. This is especially useful if you have an at-home radio station or MYOD set up (more on that below).
+
+- `SHOULD_RELAY_ICECAST`
+  - `true/false`, useful for Icecast. Disable if you don't have an Icecast destination to send to.
 
 - `ICECAST_RELAY`
   - This uses ffmpeg on the backend, but this is where the alert audio will go to if you set `SHOULD_RELAY` to `true`. Make sure you have an input harbor or something similar ([Liquidsoap](https://www.liquidsoap.info/) can help a lot with this process).
@@ -123,7 +139,7 @@ Wondering how to configure your instance? Well, let me help out by telling you w
   - Something to play before the alert and after. Doesn't need to be set, but can be if you'd like "stinger audio" before/after the alert plays.
 
 - `SHOULD_RELAY_DASDEC`
-  - `true/false`, useful for the [Make Your Own DASDEC project](https://github.com/playsamay4/MYOD).
+  - `true/false`, useful for the [Make Your Own DASDEC project](https://github.com/wagwan-piffting-blud/MYOD/tree/cross-platform-with-audio). Disable if you don't have MYOD set up.
 
 - `DASDEC_URL`
   - Where your DASDEC is located in your network, if you have it set up.
@@ -132,6 +148,6 @@ Wondering how to configure your instance? Well, let me help out by telling you w
   - `true/false`, if you want to filter alerts by event code and tell EAS_Listener what to do with certain alerts.
 
 - `FILTERS`
-  - You can see the example above, but basically, `name` is the name of the filter that will appear in messages sent by EAS_Listener, `event_codes` is a list of SAME event codes (full list [here](https://en.wikipedia.org/wiki/Specific_Area_Message_Encoding#Event_codes), and `action` is one of `ignore` (will just drop the alert like nothing ever came in), `log` (will log the alert but NOT relay it to Icecast/MYOD), or `relay`, where everything is performed.
+  - You can see the example above, but basically, `name` is the name of the filter that will appear in messages sent by EAS_Listener, `event_codes` is a list of SAME event codes (full list [here](https://en.wikipedia.org/wiki/Specific_Area_Message_Encoding#Event_codes), and `action` is one of `ignore` (will just drop the alert like nothing ever came in), `log` (will log the alert but NOT relay it to Icecast/MYOD), `forward` (send to loggers configured in `apprise.yml` and log locally, but do NOT relay), or `relay`, (where everything is performed).
 
 And that's it! Thanks for reading this whole thing if you did, have a cookie: 🍪
