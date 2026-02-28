@@ -38,6 +38,9 @@ The config.json is the main and proper way to configure EAS_Listener. The config
     "SHARED_STATE_DIR": "/data",
     "ALERT_LOG_FILE": "eas_alerts.log",
     "DEDICATED_ALERT_LOG_FILE": "EAS2Text.log",
+    "SHOULD_LOG_ALL_ALERTS": false,
+    "ALERT_SOUND_SRC": "iembot.mp3",
+    "ALERT_SOUND_ENABLED": true,
     "TZ": "America/Chicago",
     "WATCHED_FIPS": "031055,031153",
     "RECORDING_DIR": "/data/recordings",
@@ -45,9 +48,9 @@ The config.json is the main and proper way to configure EAS_Listener. The config
     "APPRISE_CONFIG_PATH": "/app/apprise.yml",
     "EAS_RELAY_NAME": "ASMARA-EAS",
     "WEB_SERVER_PORT": "3010",
+    "LOCAL_DEEPLINK_HOST": "auto",
     "MONITORING_BIND_PORT": "8080",
     "MONITORING_BIND_ADDR": "0.0.0.0:8080",
-    "MONITORING_BIND_HOST": "192.168.1.100",
     "MONITORING_MAX_LOGS": "500",
     "MONITORING_ACTIVITY_WINDOW_SECS": "45",
     "USE_REVERSE_PROXY": false,
@@ -56,6 +59,7 @@ The config.json is the main and proper way to configure EAS_Listener. The config
     "DASHBOARD_USERNAME": "your_username_here",
     "DASHBOARD_PASSWORD": "your_password_here",
     "SHOULD_RELAY": false,
+    "SHOULD_RELAY_ICECAST": false,
     "ICECAST_RELAY": "icecast://source:your_password_here@192.168.1.100:8000/live",
     "ICECAST_INTRO": "/app/leadin.mp3",
     "ICECAST_OUTRO": "/app/leadout.mp3",
@@ -100,10 +104,12 @@ When referring to the "API", this refers to the Rust backend that Axum spawns an
 
 ## The Dashboard
 
-The dashboard looks like this on a normal installation (sensitive information has been redacted):
+The dashboard looks like this on a normal installation:
 
-<a href="https://github.com/user-attachments/assets/2494a45d-af9a-4904-bf6b-d3962a5ab716"><img alt="EAS_Listener Dashboard" src="https://github.com/user-attachments/assets/2494a45d-af9a-4904-bf6b-d3962a5ab716" /></a>
+<a href="https://raw.githubusercontent.com/wagwan-piffting-blud/EAS_Listener/refs/heads/main/dashboard.png"><img alt="EAS_Listener Dashboard" src="https://raw.githubusercontent.com/wagwan-piffting-blud/EAS_Listener/refs/heads/main/dashboard.png" /></a>
 
 > By the way, you can click on any image in this wiki to enlarge it.
 
 This dashboard is meant to be light and easy to use. When an alert is received, it will pop up in real time and show alert details like the originator, locations affected, etc. Alerts are also color-coded by severity. Archived alerts can be accessed by clicking the small link below the "Active alerts" header. Archived alerts will also present the recording of the alert, if available. All logging is done in real time as well. If you're curious about "is this secure?", yes. So long as you have chosen a sufficiently strong username and password and keep it to yourself, the dashboard, API, and everything else related to it is all secured via your credentials. The WebSockets connection even uses a Bearer token, which is just `<?php base64_encode($user . ":" . $pass) ?>`. Therefore, nobody can access your instance unless you a. expose it and b. expose it with purposefully weak credentials/tell people your credentials. If you're extra paranoid, you can configure something like [NGINX Proxy Manager](https://nginxproxymanager.com/) and put extra security in front of your instance, something like [Authentik](https://goauthentik.io/) works well for this. This lets you have Single Sign-On in front of your instance, preventing any unauthorized access by default on top of the built-in authorization this project has.
+
+IMPORTANT SECURITY NOTE IF YOU ARE NOT USING A REVERSE PROXY: This, consequently, means your credentials are sent over PLAIN, SNIFFABLE HTTP if you do not use or configure a Reverse Proxy. If you are worried about sniffing attacks, set up a proxy, or don't use the project.
