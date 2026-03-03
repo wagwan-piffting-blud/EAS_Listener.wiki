@@ -63,6 +63,9 @@ Wondering how to configure your instance? Well, let me help out by telling you w
   - Each URL is monitored independently, meaning that you can have as many sources as you'd like.
   - Icecast/Shoutcast URLs are the only officially supported listening options. If you want something more esoteric like YouTube streams or something that requires external dependencies, you're not going to find it here.
 
+- `ICECAST_STREAM_URL_MAPPING`
+  - An array of URL to nickname mappings. Will show up in the dashboard like `Your Stream #1 (http://icecast.your-stream.com:8000/stream1.mp3)` if set, otherwise just displays the URL only if unset. Not required.
+
 - `SHARED_STATE_DIR`
   - Should match what is in your Compose file. This is where all the logs are written, including the "downstream automation" files `rainy_day.txt` and `severe_day.txt`. These files are made depending on alerts received, and are cleared when the alert expires (or on daily cleanup failing that).
 
