@@ -19,6 +19,21 @@ Wondering how to configure your instance? Well, let me help out by telling you w
     "ALERT_SOUND_SRC": "iembot.mp3",
     "ALERT_SOUND_ENABLED": true,
     "TZ": "America/Chicago",
+    "PROCESS_CAP_ALERTS": true,
+    "CAP_ENDPOINTS": [
+        {
+            "name": "ENDEC CAP Endpoint",
+            "url": "https://apps.fema.gov/IPAWSOPEN_EAS_SERVICE/rest/feed"
+        },
+        {
+            "name": "WEA CAP Endpoint",
+            "url": "https://apps.fema.gov/IPAWSOPEN_EAS_SERVICE/rest/PublicWEA/recent/2012-08-21T11:40:43Z"
+        },
+        {
+            "name": "EAS CAP Endpoint",
+            "url": "https://apps.fema.gov/IPAWSOPEN_EAS_SERVICE/rest/eas/recent/2019-12-31T11:59:59Z"
+        }
+    ],
     "WATCHED_FIPS": "031055,031153",
     "RECORDING_DIR": "/data/recordings",
     "RUST_LOG": "INFO",
@@ -83,10 +98,16 @@ Wondering how to configure your instance? Well, let me help out by telling you w
   - Should be left alone if you don't have/want a custom alert sound for the dashboard. Defaults to the IEMBot ping sound.
 
 - `ALERT_SOUND_ENABLED`
-  - Should the dashboard play the sound on new alerts being received?
+  - `true/false`, should the dashboard play the sound on new alerts being received?
 
 - `TZ`
   - IANA TZ Database format timezone you're located in. A full list of these is available [here](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) on Wikipedia.
+
+- `PROCESS_CAP_ALERTS`
+  - `true/false`, should the listener listen for CAP alerts and process them? The default polling frequency is once per minute. This is not customizable for the time being.
+
+- `CAP_ENDPOINTS`
+  - Mapping of which CAP endpoints to listen to for new CAP alerts. If you have another, custom endpoint you want to add, you can extend it here.
 
 - `WATCHED_FIPS`
   - Should be a comma-separated list of FIPS codes. `000000` (All of United States) is included by default, so no need to include it yourself in the config file. If you want to find your local FIPS code, you can use [this tool published on my website](https://wagspuzzle.space/tools/fips/). If you want to filter by ALL FIPS codes, just set this to `"WATCHED_FIPS": "000000"` or a blank string: `"WATCHED_FIPS": ""`.
