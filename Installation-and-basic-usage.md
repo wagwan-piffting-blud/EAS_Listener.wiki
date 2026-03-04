@@ -15,7 +15,10 @@ services:
         volumes:
             - ./data:/data
             - ./apprise.yml:/app/apprise.yml
+            # - ./leadin.mp3:/app/leadin.mp3         # Include if you have lead-in audio and want to use it when relaying
+            # - ./leadout.mp3:/app/leadout.mp3       # Include if you have lead-out audio and want to use it when relaying
             - ./config.json:/app/config.json
+            # - ./cap_tts_replacement_config.json:/app/cap_tts_replacement_config.json # Include if you have a TTS replacement config for CAP alerts and want to use it
         env_file:
             - .env
         ports:
@@ -23,7 +26,7 @@ services:
             - "${MONITORING_BIND_PORT}:${MONITORING_BIND_PORT}"
 ```
 
-The above Compose file should work with 99% of installations. Everything is relative to wherever you have copied the repo files to. Once you have config.json and your Compose file good to go, just run `docker compose up -d --build`, wait for the builder to complete, and then it should automatically start running from there.
+The above Compose file should work with 99% of installations. Everything is relative to wherever you have copied the repo files to. Once you have config.json and your Compose file good to go, just run `docker compose up -d --build`, wait for the builder to complete, and then it should automatically start running from there. If you want to include something that is commented out, remove the `# ` before the `-`; the comment after the inclusion, however, can remain without issue.
 
 ## config.json
 
@@ -46,6 +49,21 @@ The config.json is the main and proper way to configure EAS_Listener. The config
     "ALERT_SOUND_SRC": "iembot.mp3",
     "ALERT_SOUND_ENABLED": true,
     "TZ": "America/Chicago",
+    "PROCESS_CAP_ALERTS": true,
+    "CAP_ENDPOINTS": [
+        {
+            "name": "ENDEC CAP Endpoint",
+            "url": "https://apps.fema.gov/IPAWSOPEN_EAS_SERVICE/rest/feed"
+        },
+        {
+            "name": "WEA CAP Endpoint",
+            "url": "https://apps.fema.gov/IPAWSOPEN_EAS_SERVICE/rest/PublicWEA/recent/2012-08-21T11:40:43Z"
+        },
+        {
+            "name": "EAS CAP Endpoint",
+            "url": "https://apps.fema.gov/IPAWSOPEN_EAS_SERVICE/rest/eas/recent/2019-12-31T11:59:59Z"
+        }
+    ],
     "WATCHED_FIPS": "031055,031153",
     "RECORDING_DIR": "/data/recordings",
     "RUST_LOG": "INFO",
