@@ -55,6 +55,7 @@ Wondering how to configure your instance? Well, let me help out by telling you w
     "ICECAST_RELAY": "icecast://source:your_password_here@192.168.1.100:8000/live",
     "ICECAST_INTRO": "/app/leadin.mp3",
     "ICECAST_OUTRO": "/app/leadout.mp3",
+    "USE_PRE_POST_ROLL_FOR_RECORDINGS": false,
     "SHOULD_RELAY_DASDEC": false,
     "DASDEC_URL": "http://192.168.1.100:5000/send",
     "ENABLE_FILTERS": false,
@@ -165,6 +166,9 @@ Wondering how to configure your instance? Well, let me help out by telling you w
 
 - `ICECAST_INTRO` and `ICECAST_OUTRO`
   - Something to play before the alert and after. Doesn't need to be set, but can be if you'd like "stinger audio" before/after the alert plays.
+
+- `USE_PRE_POST_ROLL_FOR_RECORDINGS`
+  - `true/false`, should the intro/outro audio (defined above) be appended to the recordings as well? Helpful if you want a "stinger" before/after alerts like Central Alert Repository!
 
 - `SHOULD_RELAY_DASDEC`
   - `true/false`, useful for the [Make Your Own DASDEC project](https://github.com/wagwan-piffting-blud/MYOD/tree/cross-platform-with-audio). Disable if you don't have MYOD set up.
