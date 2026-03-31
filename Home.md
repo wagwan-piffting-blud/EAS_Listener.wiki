@@ -14,10 +14,6 @@ See [Configuration](https://github.com/wagwan-piffting-blud/EAS_Listener/wiki/Co
 
 See [Updating](https://github.com/wagwan-piffting-blud/EAS_Listener/wiki/Updating-EAS_Listener).
 
-# Technical Details on how EAS_Listener works
-
-See [Technical Breakdown](https://github.com/wagwan-piffting-blud/EAS_Listener/wiki/Technical-Breakdown).
-
 ---
 
 Have any questions or concerns? Post a [new issue](https://github.com/wagwan-piffting-blud/EAS_Listener/issues) and I will see to it that your query is answered sufficiently. Thanks!
