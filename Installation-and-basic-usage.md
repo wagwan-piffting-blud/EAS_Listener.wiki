@@ -9,7 +9,7 @@ A sample Compose file is already included in the repo, but you may need to chang
 ```yaml
 services:
     eas_listener:
-        image: ghcr.io/wagwan-piffting-blud/eas-listener:latest
+        image: ghcr.io/wagwan-piffting-blud/eas-listener:latest # Choose from "latest" or "lite", "latest" includes Speechify Tom for CAP TTS, "lite" does not and is overall smaller in size
         container_name: eas_listener
         restart: unless-stopped
         volumes:
