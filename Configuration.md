@@ -36,6 +36,8 @@ Wondering how to configure your instance? Well, let me help out by telling you w
     ],
     "WATCHED_FIPS": "031055,031153",
     "RECORDING_DIR": "/data/recordings",
+    "STORAGE_SAVER_MODE": true,
+    "STORAGE_SAVER_MODE_EXT": "ogg",
     "RUST_LOG": "INFO",
     "APPRISE_CONFIG_PATH": "/app/apprise.yml",
     "EAS_RELAY_NAME": "ASMARA-EAS",
@@ -115,6 +117,12 @@ Wondering how to configure your instance? Well, let me help out by telling you w
 
 - `RECORDING_DIR`
   - Where to put the recordings. 99% of the time, it should be somewhere within `SHARED_STATE_DIR`, and should also be accessible by the dashboard so archived alert recordings can be served.
+
+- `STORAGE_SAVER_MODE`
+  - Should alerts be saved uncompressed, or compressed? `true` means yes, compress, `false` means no, save uncompressed (WAV).
+
+- `STORAGE_SAVER_MODE_EXT`
+  - If compression is enabled above, what format should the compression take place as ("mp3" or "ogg" are the two current options, with possibly more in the future if there is a demand for a certain codec to be added)? "mp3" means more compatibility with older devices but not as much storage savings, but "ogg" means better storage savings at the risk of reduced compatibility across the board. Take your pick depending on what your aim/goal is.
 
 - `RUST_LOG`
   - One of `ERROR`, `WARN`, `INFO`, `DEBUG`, `TRACE`. Most of the time, INFO is just fine.
